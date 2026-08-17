@@ -30,6 +30,7 @@ import {
 import { useClass } from '@/hooks/useClasses';
 import { useClassStudents } from '@/hooks/useClassStudents';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { isApiNotFound } from '@/lib/api-errors';
 import type { Student } from '@/types/api';
 
 function calculateAge(dateOfBirth: string) {
@@ -146,35 +147,75 @@ export default function ClassDetailsPage() {
     return <ClassDetailsSkeleton />;
   }
 
-  if (classQuery.isError || studentsQuery.isError) {
+  const classNotFound =
+    (classQuery.isError && isApiNotFound(classQuery.error)) ||
+    (studentsQuery.isError && isApiNotFound(studentsQuery.error));
+
+  if (classNotFound) {
     return (
       <section className="flex min-h-[55vh] items-center justify-center">
+        <div className="max-w-md text-center">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
+            <GraduationCap className="size-5" aria-hidden="true" />
+          </span>
+          <h1 className="mt-4 text-xl font-semibold">Class not found</h1>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            No class with the ID {classId} exists in the school directory.
+          </p>
+          <Button
+            nativeButton={false}
+            className="mt-5"
+            variant="outline"
+            render={<Link href="/classes" />}
+          >
+            Return to classes
+          </Button>
+        </div>
+      </section>
+    );
+  }
+
+  if (classQuery.isError || studentsQuery.isError) {
+    const retrying = classQuery.isFetching || studentsQuery.isFetching;
+    const classFailed = classQuery.isError;
+
+    return (
+      <section
+        className="flex min-h-[55vh] items-center justify-center"
+        aria-live="polite"
+      >
         <div className="max-w-md text-center">
           <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
             <RefreshCw className="size-5" aria-hidden="true" />
           </span>
-          <h1 className="mt-4 text-xl font-semibold">Unable to load this class</h1>
+          <h1 className="mt-4 text-xl font-semibold">
+            {classFailed ? 'Unable to load this class' : 'Unable to load the student roster'}
+          </h1>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            The class or its student roster could not be retrieved. Try the request again.
+            The request did not complete successfully. Check your connection and try again.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             <Button
-              disabled={classQuery.isFetching || studentsQuery.isFetching}
+              disabled={retrying}
               onClick={() => {
-                void Promise.all([classQuery.refetch(), studentsQuery.refetch()]);
+                const failedRequests: Promise<unknown>[] = [];
+
+                if (classQuery.isError) {
+                  failedRequests.push(classQuery.refetch());
+                }
+
+                if (studentsQuery.isError) {
+                  failedRequests.push(studentsQuery.refetch());
+                }
+
+                void Promise.all(failedRequests);
               }}
             >
               <RefreshCw
                 data-icon="inline-start"
-                className={
-                  classQuery.isFetching || studentsQuery.isFetching
-                    ? 'animate-spin'
-                    : undefined
-                }
+                className={retrying ? 'animate-spin' : undefined}
               />
-              {classQuery.isFetching || studentsQuery.isFetching
-                ? 'Retrying'
-                : 'Retry class'}
+              {retrying ? 'Retrying' : 'Try again'}
             </Button>
             <Button
               nativeButton={false}

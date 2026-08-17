@@ -2,6 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { getClass, getClasses } from '@/lib/api';
+import { shouldRetryApiQuery } from '@/lib/api-errors';
 
 export const classQueryKeys = {
   all: ['classes'] as const,
@@ -29,5 +30,6 @@ export function useClass(classId: string) {
     queryKey: classQueryKeys.detail(classId),
     queryFn: () => getClass(classId),
     enabled: Boolean(classId),
+    retry: shouldRetryApiQuery,
   });
 }
