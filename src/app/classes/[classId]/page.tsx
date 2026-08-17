@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { EnrollStudentDialog } from '@/components/classes/EnrollStudentDialog';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -165,7 +166,11 @@ export default function ClassDetailsPage() {
                 ? 'Retrying'
                 : 'Retry class'}
             </Button>
-            <Button variant="outline" render={<Link href="/classes" />}>
+            <Button
+              nativeButton={false}
+              variant="outline"
+              render={<Link href="/classes" />}
+            >
               Return to classes
             </Button>
           </div>
@@ -186,7 +191,12 @@ export default function ClassDetailsPage() {
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             This class could not be found in the school directory.
           </p>
-          <Button className="mt-5" variant="outline" render={<Link href="/classes" />}>
+          <Button
+            nativeButton={false}
+            className="mt-5"
+            variant="outline"
+            render={<Link href="/classes" />}
+          >
             Return to classes
           </Button>
         </div>
@@ -246,7 +256,12 @@ export default function ClassDetailsPage() {
             </p>
           </div>
 
-          <div className="w-full lg:max-w-sm">
+          <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-start lg:w-auto">
+            <EnrollStudentDialog
+              classId={schoolClass.id}
+              enrolledStudentIds={schoolClass.studentIds}
+            />
+            <div className="w-full lg:w-sm">
             <label htmlFor="student-search" className="sr-only">
               Search students by name or student ID
             </label>
@@ -292,6 +307,7 @@ export default function ClassDetailsPage() {
                   } found`
                 : ''}
             </p>
+            </div>
           </div>
         </div>
 

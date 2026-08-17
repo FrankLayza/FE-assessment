@@ -1,12 +1,8 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import {
-  GraduationCap,
-  LayoutDashboard,
-  LogOut,
-} from 'lucide-react';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { GraduationCap, LayoutDashboard, LogOut } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -18,23 +14,23 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
-} from '@/components/ui/sidebar';
+} from "@/components/ui/sidebar";
 
 const navigationItems = [
   {
-    title: 'Dashboard',
-    href: '/',
+    title: "Dashboard",
+    href: "/",
     icon: LayoutDashboard,
   },
   {
-    title: 'Classes',
-    href: '/classes',
+    title: "Classes",
+    href: "/classes",
     icon: GraduationCap,
   },
 ];
 
 function isActiveRoute(pathname: string, href: string) {
-  if (href === '/') {
+  if (href === "/") {
     return pathname === href;
   }
 
@@ -64,11 +60,14 @@ export function AppSidebar() {
                       tooltip={item.title}
                       className={`size-11 justify-center rounded-[14px] p-0 transition-[transform,background-color,color] duration-150 ${
                         active
-                          ? 'bg-[#FF573B]! text-white! hover:bg-[#FF573B]! hover:text-white!'
-                          : 'text-[#171719] hover:bg-white hover:text-[#171719]'
+                          ? "bg-[#FF573B]! text-white! hover:bg-[#FF573B]! hover:text-white!"
+                          : "text-[#171719] hover:bg-white hover:text-[#171719]"
                       }`}
                     >
-                      <Icon className={`size-5 ${active ? 'text-white' : ''}`} aria-hidden="true" />
+                      <Icon
+                        className={`size-5 ${active ? "text-white" : ""}`}
+                        aria-hidden="true"
+                      />
                       <span className="sr-only">{item.title}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
