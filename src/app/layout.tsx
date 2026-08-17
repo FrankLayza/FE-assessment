@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { AppShell } from '@/components/layout/AppShell';
 import { MSWProvider } from '@/components/MSWProvider';
 import { QueryProvider } from '@/components/QueryProvider';
 
@@ -17,7 +18,9 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <MSWProvider>
-          <QueryProvider>{children}</QueryProvider>
+          <QueryProvider>
+            <AppShell>{children}</AppShell>
+          </QueryProvider>
         </MSWProvider>
       </body>
     </html>
