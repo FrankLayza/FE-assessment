@@ -5,9 +5,7 @@ import { usePathname } from 'next/navigation';
 import {
   GraduationCap,
   LayoutDashboard,
-  School,
   LogOut,
-  Settings,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -47,30 +45,13 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-950">
-      <SidebarHeader className="border-b border-slate-100 p-4 dark:border-slate-800">
-        <Link
-          href="/"
-          className="flex min-h-10 items-center gap-3 rounded-xl px-1 outline-none focus-visible:ring-2 focus-visible:ring-[#FF5733]"
-        >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[#FF5733] text-white shadow-md shadow-[#FF5733]/25">
-            <School className="size-5" aria-hidden="true" />
-          </span>
-          <span className="min-w-0 group-data-[collapsible=icon]:hidden">
-            <span className="block truncate text-base font-bold tracking-tight text-slate-900 dark:text-white">
-              Bright<span className="text-[#FF5733]">Path</span>
-            </span>
-            <span className="block truncate text-xs text-slate-500">
-              School Dashboard
-            </span>
-          </span>
-        </Link>
-      </SidebarHeader>
+    <Sidebar collapsible="icon" className="border-r-0 bg-[#F0F2F4]">
+      <SidebarHeader className="h-[76px] p-0" />
 
-      <SidebarContent className="px-2 py-4">
+      <SidebarContent className="px-3 py-2">
         <SidebarGroup>
           <SidebarGroupContent>
-            <SidebarMenu className="gap-2">
+            <SidebarMenu className="items-center gap-3">
               {navigationItems.map((item) => {
                 const Icon = item.icon;
                 const active = isActiveRoute(pathname, item.href);
@@ -81,14 +62,14 @@ export function AppSidebar() {
                       render={<Link href={item.href} />}
                       isActive={active}
                       tooltip={item.title}
-                      className={`h-11 rounded-2xl px-3.5 transition-all font-medium ${
+                      className={`size-11 justify-center rounded-[14px] p-0 transition-[transform,background-color,color] duration-150 ${
                         active
-                          ? '!bg-[#FF5733] !text-white shadow-lg shadow-[#FF5733]/30 hover:!bg-[#FF5733] hover:!text-white'
-                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'
+                          ? '!bg-[#FF573B] !text-white hover:!bg-[#FF573B] hover:!text-white'
+                          : 'text-[#171719] hover:bg-white hover:text-[#171719]'
                       }`}
                     >
                       <Icon className={`size-5 ${active ? 'text-white' : ''}`} aria-hidden="true" />
-                      <span className="text-sm font-semibold">{item.title}</span>
+                      <span className="sr-only">{item.title}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 );
@@ -98,23 +79,16 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-slate-100 p-3 dark:border-slate-800">
-        <div className="flex min-h-10 items-center gap-3 px-1">
-          <div className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-[#FF5733] to-[#2463EB] text-xs font-bold text-white shadow-sm">
-            JM
-          </div>
-          <div className="min-w-0 group-data-[collapsible=icon]:hidden">
-            <span className="block truncate text-sm font-semibold text-slate-900 dark:text-white">
-              Jordan Mitchell
-            </span>
-            <span className="block truncate text-xs text-slate-500">
-              @j_mitchell
-            </span>
-          </div>
-        </div>
+      <SidebarFooter className="items-center border-t-0 p-3">
+        <button
+          type="button"
+          aria-label="Sign out"
+          className="flex size-11 items-center justify-center rounded-[14px] text-[#171719] outline-none transition-colors duration-150 hover:bg-white focus-visible:ring-2 focus-visible:ring-[#FF573B]/40"
+        >
+          <LogOut className="size-5" aria-hidden="true" />
+        </button>
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   );
 }
-
