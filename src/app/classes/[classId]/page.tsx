@@ -2,15 +2,20 @@
 
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   GraduationCap,
+  LoaderCircle,
   RefreshCw,
+  Search,
   Users,
+  X,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Table,
@@ -22,6 +27,7 @@ import {
 } from '@/components/ui/table';
 import { useClass } from '@/hooks/useClasses';
 import { useClassStudents } from '@/hooks/useClassStudents';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import type { Student } from '@/types/api';
 
 function calculateAge(dateOfBirth: string) {
@@ -120,8 +126,10 @@ function MobileStudentRow({ student }: { student: Student }) {
 export default function ClassDetailsPage() {
   const params = useParams<{ classId: string }>();
   const classId = params.classId;
+  const [search, setSearch] = useState('');
+  const debouncedSearch = useDebouncedValue(search.trim(), 300);
   const classQuery = useClass(classId);
-  const studentsQuery = useClassStudents(classId);
+  const studentsQuery = useClassStudents(classId, debouncedSearch);
 
   if (classQuery.isLoading || studentsQuery.isLoading) {
     return <ClassDetailsSkeleton />;
@@ -221,29 +229,92 @@ export default function ClassDetailsPage() {
           <div>
             <p className="text-sm text-primary-foreground/70">Enrolled students</p>
             <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight">
-              {studentsQuery.data?.total ?? students.length}
+              {schoolClass.studentIds.length}
             </p>
           </div>
         </div>
       </section>
 
       <section aria-labelledby="student-roster-heading">
-        <div className="mb-4">
-          <h2 id="student-roster-heading" className="text-xl font-semibold tracking-tight">
-            Student roster
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Select a student to open their complete record.
-          </p>
+        <div className="mb-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 id="student-roster-heading" className="text-xl font-semibold tracking-tight">
+              Student roster
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Select a student to open their complete record.
+            </p>
+          </div>
+
+          <div className="w-full lg:max-w-sm">
+            <label htmlFor="student-search" className="sr-only">
+              Search students by name or student ID
+            </label>
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <Input
+                id="student-search"
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search name or student ID"
+                className="h-10 w-full pr-10 pl-9"
+                autoComplete="off"
+              />
+              <span className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center">
+                {studentsQuery.isFetching ? (
+                  <LoaderCircle
+                    className="size-4 animate-spin text-muted-foreground"
+                    aria-label="Searching students"
+                  />
+                ) : search ? (
+                  <button
+                    type="button"
+                    onClick={() => setSearch('')}
+                    className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none transition-[transform,color,background-color] duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.94]"
+                    aria-label="Clear student search"
+                    title="Clear search"
+                  >
+                    <X className="size-4" aria-hidden="true" />
+                  </button>
+                ) : null}
+              </span>
+            </div>
+            <p className="mt-2 min-h-5 text-xs text-muted-foreground" aria-live="polite">
+              {studentsQuery.isFetching
+                ? 'Searching...'
+                : debouncedSearch
+                ? `${studentsQuery.data?.total ?? 0} ${
+                    studentsQuery.data?.total === 1 ? 'student' : 'students'
+                  } found`
+                : ''}
+            </p>
+          </div>
         </div>
 
         {students.length === 0 ? (
           <div className="rounded-xl border border-dashed px-6 py-14 text-center">
-            <Users className="mx-auto size-9 text-muted-foreground" aria-hidden="true" />
-            <h3 className="mt-4 font-medium">No students enrolled</h3>
+            {debouncedSearch ? (
+              <Search className="mx-auto size-9 text-muted-foreground" aria-hidden="true" />
+            ) : (
+              <Users className="mx-auto size-9 text-muted-foreground" aria-hidden="true" />
+            )}
+            <h3 className="mt-4 font-medium">
+              {debouncedSearch ? 'No matching students' : 'No students enrolled'}
+            </h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Enrolled students will appear in this class roster.
+              {debouncedSearch
+                ? `No student in this class matches "${debouncedSearch}".`
+                : 'Enrolled students will appear in this class roster.'}
             </p>
+            {debouncedSearch && (
+              <Button className="mt-5" variant="outline" onClick={() => setSearch('')}>
+                Clear search
+              </Button>
+            )}
           </div>
         ) : (
           <>
