@@ -15,3 +15,29 @@ export interface Class {
   name: string;
   studentIds: string[];
 }
+
+export interface ClassesResponse {
+  data: Class[];
+}
+
+export interface StudentsResponse {
+  data: Student[];
+  total: number;
+}
+
+export interface EnrollStudentRequest {
+  studentId: string;
+}
+
+export interface EnrollStudentResponse {
+  message: string;
+  data: Student;
+}
+
+export interface RemoveStudentResponse {
+  message: string;
+}
+
+export interface ApiErrorResponse {
+  message: string;
+}
