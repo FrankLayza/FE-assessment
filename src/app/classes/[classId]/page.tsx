@@ -16,6 +16,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { EnrollStudentDialog } from '@/components/classes/EnrollStudentDialog';
+import { RemoveStudentDialog } from '@/components/classes/RemoveStudentDialog';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -84,7 +85,13 @@ function ClassDetailsSkeleton() {
   );
 }
 
-function MobileStudentRow({ student }: { student: Student }) {
+function MobileStudentRow({
+  classId,
+  student,
+}: {
+  classId: string;
+  student: Student;
+}) {
   return (
     <li className="border-b p-4 last:border-b-0">
       <Link
@@ -120,6 +127,9 @@ function MobileStudentRow({ student }: { student: Student }) {
           />
         </span>
       </Link>
+      <div className="mt-2 flex justify-end border-t pt-2">
+        <RemoveStudentDialog classId={classId} student={student} />
+      </div>
     </li>
   );
 }
@@ -262,51 +272,54 @@ export default function ClassDetailsPage() {
               enrolledStudentIds={schoolClass.studentIds}
             />
             <div className="w-full lg:w-sm">
-            <label htmlFor="student-search" className="sr-only">
-              Search students by name or student ID
-            </label>
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-                aria-hidden="true"
-              />
-              <Input
-                id="student-search"
-                type="search"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search name or student ID"
-                className="h-10 w-full pr-10 pl-9"
-                autoComplete="off"
-              />
-              <span className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center">
-                {studentsQuery.isFetching ? (
-                  <LoaderCircle
-                    className="size-4 animate-spin text-muted-foreground"
-                    aria-label="Searching students"
-                  />
-                ) : search ? (
-                  <button
-                    type="button"
-                    onClick={() => setSearch('')}
-                    className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none transition-[transform,color,background-color] duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.94]"
-                    aria-label="Clear student search"
-                    title="Clear search"
-                  >
-                    <X className="size-4" aria-hidden="true" />
-                  </button>
-                ) : null}
-              </span>
-            </div>
-            <p className="mt-2 min-h-5 text-xs text-muted-foreground" aria-live="polite">
-              {studentsQuery.isFetching
-                ? 'Searching...'
-                : debouncedSearch
-                ? `${studentsQuery.data?.total ?? 0} ${
-                    studentsQuery.data?.total === 1 ? 'student' : 'students'
-                  } found`
-                : ''}
-            </p>
+              <label htmlFor="student-search" className="sr-only">
+                Search students by name or student ID
+              </label>
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <Input
+                  id="student-search"
+                  type="search"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search name or student ID"
+                  className="h-10 w-full pr-10 pl-9"
+                  autoComplete="off"
+                />
+                <span className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center">
+                  {studentsQuery.isFetching ? (
+                    <LoaderCircle
+                      className="size-4 animate-spin text-muted-foreground"
+                      aria-label="Searching students"
+                    />
+                  ) : search ? (
+                    <button
+                      type="button"
+                      onClick={() => setSearch('')}
+                      className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none transition-[transform,color,background-color] duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.94]"
+                      aria-label="Clear student search"
+                      title="Clear search"
+                    >
+                      <X className="size-4" aria-hidden="true" />
+                    </button>
+                  ) : null}
+                </span>
+              </div>
+              <p
+                className="mt-2 min-h-5 text-xs text-muted-foreground"
+                aria-live="polite"
+              >
+                {studentsQuery.isFetching
+                  ? 'Searching...'
+                  : debouncedSearch
+                  ? `${studentsQuery.data?.total ?? 0} ${
+                      studentsQuery.data?.total === 1 ? 'student' : 'students'
+                    } found`
+                  : ''}
+              </p>
             </div>
           </div>
         </div>
@@ -337,7 +350,11 @@ export default function ClassDetailsPage() {
             <div className="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10 md:hidden">
               <ul aria-label="Enrolled students">
                 {students.map((student) => (
-                  <MobileStudentRow key={student.id} student={student} />
+                  <MobileStudentRow
+                    key={student.id}
+                    classId={schoolClass.id}
+                    student={student}
+                  />
                 ))}
               </ul>
             </div>
@@ -375,13 +392,19 @@ export default function ClassDetailsPage() {
                         <StatusBadge status={student.status} />
                       </TableCell>
                       <TableCell className="px-5 text-right">
-                        <Link
-                          href={`/students/${student.id}`}
-                          aria-label={`View ${student.firstName} ${student.lastName}`}
-                          className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground outline-none transition-[transform,color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.96]"
-                        >
-                          <ArrowRight className="size-4" aria-hidden="true" />
-                        </Link>
+                        <div className="flex items-center justify-end gap-1">
+                          <Link
+                            href={`/students/${student.id}`}
+                            aria-label={`View ${student.firstName} ${student.lastName}`}
+                            className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground outline-none transition-[transform,color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.96]"
+                          >
+                            <ArrowRight className="size-4" aria-hidden="true" />
+                          </Link>
+                          <RemoveStudentDialog
+                            classId={schoolClass.id}
+                            student={student}
+                          />
+                        </div>
                       </TableCell>
                     </TableRow>
                   ))}
