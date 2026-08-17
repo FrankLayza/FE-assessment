@@ -103,11 +103,4 @@ MSW starts in the browser before the application shell renders. The worker is ke
 
 With additional development time, I would add pagination and richer API filtering, persist the selected class between related views, add automated component and end-to-end tests, improve optimistic mutation feedback, and connect the typed data layer to a production backend.
 
-## Validation
 
-Run the following before submission:
-
-```bash
-npm run lint
-npm run build
-```
