@@ -11,6 +11,7 @@ import {
   Phone,
   RefreshCw,
   UserRound,
+  type LucideIcon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -52,8 +53,8 @@ function StudentDetailsSkeleton() {
     <div className="space-y-4" aria-label="Loading student details">
       <Skeleton className="h-8 w-32 rounded-lg" />
       <div className="grid gap-3 lg:grid-cols-[0.85fr_1.15fr]">
-        <Skeleton className="min-h-[360px] rounded-[24px]" />
-        <Skeleton className="min-h-[360px] rounded-[24px]" />
+        <Skeleton className="min-h-90 rounded-[24px]" />
+        <Skeleton className="min-h-90 rounded-[24px]" />
       </div>
       <Skeleton className="h-28 rounded-[24px]" />
     </div>
@@ -63,7 +64,7 @@ function StudentDetailsSkeleton() {
 type DetailItemProps = {
   label: string;
   value: string;
-  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  icon: LucideIcon;
 };
 
 function DetailItem({ label, value, icon: Icon }: DetailItemProps) {
@@ -74,7 +75,7 @@ function DetailItem({ label, value, icon: Icon }: DetailItemProps) {
       </span>
       <div className="min-w-0">
         <dt className="text-[11px] text-[#667085]">{label}</dt>
-        <dd className="mt-1 break-words text-sm font-medium text-[#171719]">
+        <dd className="mt-1 wrap-break-word text-sm font-medium text-[#171719]">
           {value}
         </dd>
       </div>

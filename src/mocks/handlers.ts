@@ -2,6 +2,22 @@ import { http, HttpResponse, delay } from 'msw';
 import { students } from './data/students';
 import { classes } from './data/classes';
 
+type RouteParam = string | readonly string[] | undefined;
+
+function normalizeId(value: RouteParam) {
+  const rawValue = Array.isArray(value) ? value[0] : value;
+
+  if (typeof rawValue !== 'string') {
+    return '';
+  }
+
+  try {
+    return decodeURIComponent(rawValue).trim().toUpperCase();
+  } catch {
+    return rawValue.trim().toUpperCase();
+  }
+}
+
 export const handlers = [
   // ----------------------------------------
   // GET /api/classes
@@ -20,7 +36,7 @@ export const handlers = [
   http.get('/api/classes/:classId', async ({ params }) => {
     await delay(500);
 
-    const classId = params.classId;
+    const classId = normalizeId(params.classId);
 
     const schoolClass = classes.find(
       (item) => item.id === classId
@@ -48,7 +64,7 @@ export const handlers = [
     async ({ params, request }) => {
       await delay(500);
 
-      const classId = params.classId;
+      const classId = normalizeId(params.classId);
 
       const schoolClass = classes.find(
         (item) => item.id === classId
@@ -113,9 +129,8 @@ export const handlers = [
   http.get('/api/students/:studentId', async ({ params }) => {
     await delay(500);
 
-    const student = students.find(
-      (item) => item.id === params.studentId
-    );
+    const studentId = normalizeId(params.studentId);
+    const student = students.find((item) => item.id === studentId);
 
     if (!student) {
       return HttpResponse.json(
@@ -139,7 +154,7 @@ export const handlers = [
     async ({ params, request }) => {
       await delay(500);
 
-      const classId = params.classId;
+      const classId = normalizeId(params.classId);
 
       const schoolClass = classes.find(
         (item) => item.id === classId
@@ -160,7 +175,7 @@ export const handlers = [
         studentId?: string;
       };
 
-      const studentId = body.studentId;
+      const studentId = normalizeId(body.studentId);
 
       if (!studentId) {
         return HttpResponse.json(
@@ -223,13 +238,10 @@ export const handlers = [
   async ({ params }) => {
     await delay(500);
 
-    const classId = params.classId;
-    const studentId = params.studentId;
+    const classId = normalizeId(params.classId);
+    const studentId = normalizeId(params.studentId);
 
-    if (
-      typeof classId !== 'string' ||
-      typeof studentId !== 'string'
-    ) {
+    if (!classId || !studentId) {
       return HttpResponse.json(
         {
           message: 'Invalid class or student ID',

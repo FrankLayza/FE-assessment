@@ -16,6 +16,10 @@ export const api = axios.create({
   },
 });
 
+function encodeId(id: string) {
+  return encodeURIComponent(id.trim());
+}
+
 export async function getClasses(): Promise<Class[]> {
   const response = await api.get<ClassesResponse>('/classes');
 
@@ -23,7 +27,7 @@ export async function getClasses(): Promise<Class[]> {
 }
 
 export async function getClass(classId: string): Promise<Class> {
-  const response = await api.get<Class>(`/classes/${classId}`);
+  const response = await api.get<Class>(`/classes/${encodeId(classId)}`);
 
   return response.data;
 }
@@ -33,7 +37,7 @@ export async function getClassStudents(
   search?: string
 ): Promise<StudentsResponse> {
   const response = await api.get<StudentsResponse>(
-    `/classes/${classId}/students`,
+    `/classes/${encodeId(classId)}/students`,
     {
       params: search?.trim() ? { search: search.trim() } : undefined,
     }
@@ -49,7 +53,7 @@ export async function getStudents(): Promise<StudentsResponse> {
 }
 
 export async function getStudent(studentId: string): Promise<Student> {
-  const response = await api.get<Student>(`/students/${studentId}`);
+  const response = await api.get<Student>(`/students/${encodeId(studentId)}`);
 
   return response.data;
 }
@@ -60,7 +64,7 @@ export async function enrollStudent(
 ): Promise<EnrollStudentResponse> {
   const payload: EnrollStudentRequest = { studentId };
   const response = await api.post<EnrollStudentResponse>(
-    `/classes/${classId}/students`,
+    `/classes/${encodeId(classId)}/students`,
     payload
   );
 
@@ -72,7 +76,7 @@ export async function removeStudent(
   studentId: string
 ): Promise<RemoveStudentResponse> {
   const response = await api.delete<RemoveStudentResponse>(
-    `/classes/${classId}/students/${studentId}`
+    `/classes/${encodeId(classId)}/students/${encodeId(studentId)}`
   );
 
   return response.data;
