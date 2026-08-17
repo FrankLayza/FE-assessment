@@ -12,6 +12,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { useEnrollStudent } from '@/hooks/useClassMutations';
 import { useStudents } from '@/hooks/useStudents';
 import type { ApiErrorResponse } from '@/types/api';
@@ -34,7 +41,7 @@ export function EnrollStudentDialog({
   enrolledStudentIds,
 }: EnrollStudentDialogProps) {
   const [open, setOpen] = useState(false);
-  const [selectedStudentId, setSelectedStudentId] = useState('');
+  const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
   const studentsQuery = useStudents();
   const enrollMutation = useEnrollStudent(classId);
 
@@ -50,7 +57,7 @@ export function EnrollStudentDialog({
     setOpen(nextOpen);
 
     if (!nextOpen) {
-      setSelectedStudentId('');
+      setSelectedStudentId(null);
       enrollMutation.reset();
     }
   }
@@ -63,7 +70,7 @@ export function EnrollStudentDialog({
     }
 
     enrollMutation.mutate(selectedStudentId, {
-      onSuccess: () => setSelectedStudentId(''),
+      onSuccess: () => setSelectedStudentId(null),
     });
   }
 
@@ -135,20 +142,39 @@ export function EnrollStudentDialog({
                   <label htmlFor="enrollment-student" className="text-sm font-medium text-[#171719]">
                     Student
                   </label>
-                  <select
-                    id="enrollment-student"
+                  <Select
                     value={selectedStudentId}
-                    onChange={(event) => setSelectedStudentId(event.target.value)}
+                    onValueChange={setSelectedStudentId}
                     disabled={enrollMutation.isPending}
-                    className="h-11 w-full rounded-[12px] border border-[#D7DAE0] bg-white px-3 text-sm text-[#171719] outline-none focus:border-[#3262DF] focus:ring-2 focus:ring-[#3262DF]/20 disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    <option value="">Select a student</option>
-                    {availableStudents.map((student) => (
-                      <option key={student.id} value={student.id}>
-                        {student.firstName} {student.lastName} ({student.id})
-                      </option>
-                    ))}
-                  </select>
+                    <SelectTrigger
+                      id="enrollment-student"
+                      className="h-11 w-full rounded-[12px] border-[#D7DAE0] bg-white px-3 text-[#171719] shadow-none transition-[border-color,box-shadow] focus-visible:border-[#3262DF] focus-visible:ring-2 focus-visible:ring-[#3262DF]/20"
+                    >
+                      <SelectValue placeholder="Select a student" />
+                    </SelectTrigger>
+                    <SelectContent
+                      align="start"
+                      alignItemWithTrigger={false}
+                      sideOffset={6}
+                      className="max-h-60 rounded-[12px] p-1.5 shadow-[0_14px_36px_rgba(23,23,25,0.14)] ring-[#171719]/10"
+                    >
+                      {availableStudents.map((student) => (
+                        <SelectItem
+                          key={student.id}
+                          value={student.id}
+                          className="min-h-10 rounded-[8px] px-2.5 py-2 pr-9 text-[#171719] focus:bg-[#F0F2F4]"
+                        >
+                          <span className="min-w-0 truncate font-medium">
+                            {student.firstName} {student.lastName}
+                          </span>
+                          <span className="shrink-0 text-xs text-[#667085]">
+                            {student.id}
+                          </span>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                   <p className="text-xs text-[#667085]">
                     Students already enrolled in this class are excluded.
                   </p>
