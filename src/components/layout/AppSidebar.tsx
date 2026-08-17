@@ -46,7 +46,7 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon" className="border-r-0 bg-[#F0F2F4]">
-      <SidebarHeader className="h-[76px] p-0" />
+      <SidebarHeader className="h-19 p-0" />
 
       <SidebarContent className="px-3 py-2">
         <SidebarGroup>
@@ -64,7 +64,7 @@ export function AppSidebar() {
                       tooltip={item.title}
                       className={`size-11 justify-center rounded-[14px] p-0 transition-[transform,background-color,color] duration-150 ${
                         active
-                          ? '!bg-[#FF573B] !text-white hover:!bg-[#FF573B] hover:!text-white'
+                          ? 'bg-[#FF573B]! text-white! hover:bg-[#FF573B]! hover:text-white!'
                           : 'text-[#171719] hover:bg-white hover:text-[#171719]'
                       }`}
                     >

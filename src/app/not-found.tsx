@@ -32,7 +32,7 @@ export default function NotFound() {
           </div>
         </section>
 
-        <section className="relative flex min-h-72 items-center justify-center overflow-hidden bg-[#BDF22E] p-8 lg:min-h-[480px]">
+        <section className="relative flex min-h-72 items-center justify-center overflow-hidden bg-[#BDF22E] p-8 lg:min-h-120">
           <div className="absolute left-6 top-6 size-20 rounded-[20px] bg-[#3262DF]" aria-hidden="true" />
           <div className="absolute bottom-7 right-7 size-16 rounded-full bg-[#FF573B]" aria-hidden="true" />
           <div className="relative rounded-[24px] bg-[#171719] px-9 py-8 text-center text-white shadow-[0_12px_30px_rgb(23_23_25/18%)]">

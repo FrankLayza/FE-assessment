@@ -44,7 +44,7 @@ export function AppShell({ children }: AppShellProps) {
       >
         <AppSidebar />
         <SidebarInset className="min-w-0 bg-white">
-          <header className="sticky top-0 z-30 flex h-[76px] shrink-0 items-center justify-between gap-4 bg-white px-5 md:px-6">
+          <header className="sticky top-0 z-30 flex h-19 shrink-0 items-center justify-between gap-4 bg-white px-5 md:px-6">
             <div className="flex items-center gap-3">
               <SidebarTrigger className="size-9 rounded-xl md:hidden" />
               <div>

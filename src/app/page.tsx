@@ -33,12 +33,12 @@ function DashboardSkeleton() {
       </div>
       <div className="grid gap-3 lg:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (
-          <Skeleton key={index} className="h-[210px] rounded-[24px]" />
+          <Skeleton key={index} className="h-52.5 rounded-[24px]" />
         ))}
       </div>
       <div className="grid gap-3 lg:grid-cols-[2fr_1fr]">
-        <Skeleton className="h-[355px] rounded-[24px]" />
-        <Skeleton className="h-[355px] rounded-[24px]" />
+        <Skeleton className="h-88.75 rounded-[24px]" />
+        <Skeleton className="h-88.75 rounded-[24px]" />
       </div>
     </div>
   );
@@ -163,7 +163,7 @@ export default function DashboardPage() {
             return (
               <article
                 key={schoolClass.id}
-                className="flex min-h-[210px] flex-col justify-between rounded-[24px] p-4.5 text-white"
+                className="flex min-h-52.5 flex-col justify-between rounded-[24px] p-4.5 text-white"
                 style={{ backgroundColor: theme.background }}
               >
                 <div>
@@ -257,7 +257,7 @@ export default function DashboardPage() {
                 <Link
                   key={student.id}
                   href={`/students/${student.id}`}
-                  className="grid min-h-[52px] grid-cols-[minmax(0,1.5fr)_minmax(100px,0.8fr)_70px] items-center gap-3 border-t border-black/10 px-1 outline-none transition-colors duration-150 hover:bg-white/50 focus-visible:bg-white/70"
+                  className="grid min-h-13 grid-cols-[minmax(0,1.5fr)_minmax(100px,0.8fr)_70px] items-center gap-3 border-t border-black/10 px-1 outline-none transition-colors duration-150 hover:bg-white/50 focus-visible:bg-white/70"
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-medium text-[#171719]">
@@ -285,7 +285,7 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <aside className="flex min-h-[330px] flex-col justify-between rounded-[24px] bg-[#BDF22E] p-5 text-[#171719]">
+        <aside className="flex min-h-82.5 flex-col justify-between rounded-[24px] bg-[#BDF22E] p-5 text-[#171719]">
           <div>
             <p className="text-xs font-medium">School overview</p>
             <span className="mt-5 inline-flex rounded-[9px] bg-[#171719] px-2.5 py-1 text-[11px] font-medium text-white">

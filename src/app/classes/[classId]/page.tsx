@@ -69,7 +69,7 @@ function StatusBadge({ status }: { status: Student['status'] }) {
 
 function ClassDetailsSkeleton() {
   return (
-    <div className="mx-auto w-full max-w-[1320px] space-y-8" aria-label="Loading class details">
+    <div className="mx-auto w-full max-w-330 space-y-8" aria-label="Loading class details">
       <Skeleton className="h-8 w-32" />
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
         <Skeleton className="h-36 rounded-xl" />
@@ -195,7 +195,7 @@ export default function ClassDetailsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1320px] space-y-8">
+    <div className="mx-auto w-full max-w-330 space-y-8">
       <Link
         href="/classes"
         className="inline-flex h-8 items-center gap-2 rounded-lg px-2 text-sm font-medium text-muted-foreground outline-none transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98]"
