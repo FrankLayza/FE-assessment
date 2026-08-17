@@ -22,6 +22,7 @@ export function useClasses() {
   return useQuery({
     queryKey: classQueryKeys.lists(),
     queryFn: getClasses,
+    retry: shouldRetryApiQuery,
   });
 }
 

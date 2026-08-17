@@ -188,7 +188,7 @@ export default function StudentDetailsPage() {
       </Link>
 
       <div className="grid gap-3 lg:grid-cols-[0.85fr_1.15fr]">
-        <section className="flex min-h-[360px] flex-col justify-between rounded-[24px] bg-[#3262DF] p-6 text-white sm:p-7">
+        <section className="flex min-h-90 flex-col justify-between rounded-[24px] bg-[#3262DF] p-6 text-white sm:p-7">
           <div className="flex items-start justify-between gap-4">
             <span className="flex size-16 items-center justify-center rounded-full border-2 border-white bg-[#F0F2F4] text-lg font-semibold text-[#171719]">
               {initials}
