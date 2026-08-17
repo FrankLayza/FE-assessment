@@ -34,8 +34,6 @@ export function startMockWorker() {
             .toLowerCase()
             .includes('cannot configure an already enabled network')
         ) {
-          // Fast Refresh can evaluate this module while the singleton worker
-          // from the previous evaluation is already active.
           return;
         }
 

@@ -27,6 +27,12 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <TooltipProvider>
+      <a
+        href="#main-content"
+        className="fixed top-3 left-3 z-100 -translate-y-20 rounded-lg bg-[#171719] px-4 py-2.5 text-sm font-semibold text-white shadow-lg outline-none transition-transform duration-150 focus-visible:translate-y-0 focus-visible:ring-2 focus-visible:ring-[#FF573B] focus-visible:ring-offset-2 motion-reduce:transition-none"
+      >
+        Skip to main content
+      </a>
       <SidebarProvider
         defaultOpen={false}
         style={{ '--sidebar-width-icon': '4.5rem' } as React.CSSProperties}
@@ -56,9 +62,13 @@ export function AppShell({ children }: AppShellProps) {
             </div>
           </header>
 
-          <div className="flex-1 px-5 pb-5 md:px-6 md:pb-6">
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="flex-1 scroll-mt-24 px-5 pb-5 outline-none md:px-6 md:pb-6"
+          >
             <div className="w-full">{children}</div>
-          </div>
+          </main>
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>
