@@ -56,7 +56,7 @@ export function AppSidebar() {
             <School className="size-4" aria-hidden="true" />
           </span>
           <span className="min-w-0 group-data-[collapsible=icon]:hidden">
-            <span className="block truncate text-sm font-semibold">Northstar School</span>
+            <span className="block truncate text-sm font-semibold">School Admin</span>
             <span className="block truncate text-xs text-sidebar-foreground/65">
               Administration
             </span>
@@ -97,9 +97,9 @@ export function AppSidebar() {
             SA
           </span>
           <span className="min-w-0 group-data-[collapsible=icon]:hidden">
-            <span className="block truncate text-sm font-medium">School Admin</span>
+            <span className="block truncate text-sm font-medium">Administrator</span>
             <span className="block truncate text-xs text-sidebar-foreground/65">
-              Administrator
+              School operations
             </span>
           </span>
         </div>
