@@ -3,9 +3,7 @@ export async function initMocks() {
     return;
   }
 
-  const { worker } = await import('./browser');
+  const { startMockWorker } = await import('./browser');
 
-  await worker.start({
-    onUnhandledRequest: 'bypass',
-  });
+  await startMockWorker();
 }

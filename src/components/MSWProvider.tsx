@@ -10,17 +10,22 @@ export function MSWProvider({
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
+
     async function enableMocking() {
-      const { worker } = await import('@/mocks/browser');
+      const { startMockWorker } = await import('@/mocks/browser');
 
-      await worker.start({
-        onUnhandledRequest: 'bypass',
-      });
-
-      setReady(true);
+      await startMockWorker();
+      if (!cancelled) {
+        setReady(true);
+      }
     }
 
-    enableMocking();
+    void enableMocking();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   if (!ready) {
