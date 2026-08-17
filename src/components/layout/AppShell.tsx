@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { AppSidebar } from '@/components/layout/AppSidebar';
 import {
   SidebarInset,
@@ -16,8 +16,14 @@ type AppShellProps = {
 };
 
 export function AppShell({ children }: AppShellProps) {
+  const pathname = usePathname();
   const router = useRouter();
   const [globalSearch, setGlobalSearch] = useState('');
+
+  const isApplicationRoute =
+    pathname === '/' ||
+    pathname.startsWith('/classes') ||
+    pathname.startsWith('/students');
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,6 +31,10 @@ export function AppShell({ children }: AppShellProps) {
       router.push(`/classes?search=${encodeURIComponent(globalSearch.trim())}`);
     }
   };
+
+  if (!isApplicationRoute) {
+    return <>{children}</>;
+  }
 
   return (
     <TooltipProvider>

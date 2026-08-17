@@ -163,7 +163,7 @@ export default function DashboardPage() {
             return (
               <article
                 key={schoolClass.id}
-                className="flex min-h-[210px] flex-col justify-between rounded-[24px] p-[18px] text-white"
+                className="flex min-h-[210px] flex-col justify-between rounded-[24px] p-4.5 text-white"
                 style={{ backgroundColor: theme.background }}
               >
                 <div>
@@ -227,7 +227,7 @@ export default function DashboardPage() {
       )}
 
       <section className="grid gap-3 lg:grid-cols-[2fr_1fr]">
-        <div className="min-h-82.5 overflow-hidden rounded-[24px] bg-[#F0F2F4] px-[18px] py-4">
+        <div className="min-h-82.5 overflow-hidden rounded-[24px] bg-[#F0F2F4] px-4.5 py-4">
           <div className="flex items-center justify-between gap-4">
             <div>
               <h2 className="text-lg font-medium text-[#171719]">Recent students</h2>

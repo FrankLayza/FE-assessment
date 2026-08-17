@@ -3,7 +3,7 @@ import { ArrowLeft, GraduationCap, Home } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[calc(100svh-120px)] items-center justify-center py-8">
+    <main className="flex min-h-svh items-center justify-center bg-white p-4 sm:p-8">
       <div className="grid w-full max-w-4xl overflow-hidden rounded-[24px] bg-[#F0F2F4] lg:grid-cols-[1.1fr_0.9fr]">
         <section className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-12">
           <p className="text-sm font-medium text-[#FF573B]">Page not found</p>
@@ -45,6 +45,6 @@ export default function NotFound() {
           />
         </section>
       </div>
-    </div>
+    </main>
   );
 }
